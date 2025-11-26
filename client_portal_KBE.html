@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portail Client - STE KBE ELEKTROTEC HNIK S.C.S</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .print-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .logout-button {
+            position: fixed;
+            top: 70px;
+            right: 20px;
+            z-index: 1000;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .logout-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .user-info {
+            position: fixed;
+            top: 120px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 10px 15px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            font-size: 0.9em;
+            color: #333;
+            border-left: 4px solid #667eea;
+        }
+        
+        .user-info .user-email {
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .header .subtitle {
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .client-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .client-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .client-card h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .client-card p {
+            color: #666;
+            margin: 5px 0;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .documents-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .sidebar-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section-title {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #333;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .document-grid {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .document-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-left: 5px solid #667eea;
+        }
+        
+        .document-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .document-card.kbe1 {
+            border-left-color: #e74c3c;
+        }
+        
+        .document-card.kbe2 {
+            border-left-color: #3498db;
+        }
+        
+        .document-header {
+            display: flex;
+            justify-content: between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .document-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .document-subtitle {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+        
+        .document-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .meta-item {
+            text-align: center;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .meta-number {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .meta-label {
+            font-size: 0.8em;
+            color: #666;
+        }
+        
+        .document-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #333;
+            border: 2px solid #dee2e6;
+        }
+        
+        .btn-secondary:hover {
+            background: #e9ecef;
+        }
+        
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        
+        .status-completed {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-partial {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-excellent {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .stats-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .stat-card:nth-child(1) .stat-number {
+            color: #e74c3c;
+        }
+        
+        .stat-card:nth-child(2) .stat-number {
+            color: #3498db;
+        }
+        
+        .stat-card:nth-child(3) .stat-number {
+            color: #28a745;
+        }
+        
+        .stat-card:nth-child(4) .stat-number {
+            color: #fd7e14;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        .next-actions {
+            margin-top: 20px;
+        }
+        
+        .action-item {
+            background: #f8f9fa;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .action-item h4 {
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        
+        .company-footer {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 30px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .company-footer h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .document-actions {
+                flex-direction: column;
+            }
+            
+            .client-info {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media print {
+            .dashboard-container {
+                max-width: none;
+                margin: 0;
+                padding: 10mm;
+                background: white;
+            }
+            
+            .print-button {
+                display: none !important;
+            }
+            
+            .logout-button {
+                display: none !important;
+            }
+            
+            .user-info {
+                display: none !important;
+            }
+            
+            body {
+                background: white !important;
+            }
+            
+            .header {
+                background: rgba(255, 255, 255, 0.95) !important;
+                backdrop-filter: none;
+                -webkit-print-color-adjust: exact;
+                color-adjust: exact;
+                box-shadow: none;
+                border-bottom: 2px solid #667eea;
+                margin-bottom: 20px;
+            }
+            
+            .stats-overview {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 15px;
+                margin-bottom: 20px;
+            }
+            
+            .stat-card {
+                background: white;
+                border: 2px solid #667eea;
+                box-shadow: none;
+                page-break-inside: avoid;
+            }
+            
+            .main-content {
+                display: block;
+            }
+            
+            .documents-section {
+                background: white !important;
+                backdrop-filter: none;
+                box-shadow: none;
+                border: 1px solid #ddd;
+                margin-bottom: 20px;
+            }
+            
+            .sidebar {
+                display: none !important;
+            }
+            
+            .document-card {
+                background: white;
+                border: 1px solid #ddd;
+                box-shadow: none;
+                page-break-inside: avoid;
+                margin-bottom: 15px;
+            }
+            
+            .document-actions {
+                display: none !important;
+            }
+            
+            .section-title {
+                background: #667eea !important;
+                -webkit-print-color-adjust: exact;
+                color-adjust: exact;
+                margin-bottom: 15px;
+            }
+            
+            .company-footer {
+                background: white !important;
+                backdrop-filter: none;
+                box-shadow: none;
+                border-top: 2px solid #667eea;
+                margin-top: 20px;
+            }
+            
+            .progress-bar {
+                display: none !important;
+            }
+            
+            .status-badge {
+                background: #f0f0f0 !important;
+                color: #333 !important;
+                -webkit-print-color-adjust: exact;
+                color-adjust: exact;
+                border: 1px solid #333;
+            }
+            
+            .document-meta {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 10px;
+            }
+            
+            .meta-item {
+                background: #f8f9fa !important;
+                -webkit-print-color-adjust: exact;
+                color-adjust: exact;
+                border: 1px solid #ddd;
+            }
+            
+            .client-info {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+            
+            .client-card {
+                background: white;
+                border: 1px solid #ddd;
+                box-shadow: none;
+                page-break-inside: avoid;
+            }
+            
+            body {
+                font-size: 11px;
+                line-height: 1.3;
+                color: #000;
+            }
+            
+            h1, h2, h3, h4, h5, h6 {
+                color: #000;
+                page-break-after: avoid;
+            }
+            
+            .header h1 {
+                background: none !important;
+                -webkit-text-fill-color: #000 !important;
+            }
+            
+            .no-print {
+                display: none !important;
+            }
+        }
+        
+        @page {
+            size: A4;
+            margin: 10mm;
+        }
+        
+        .document-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #f0f0f0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+        
+        .progress-kbe1 {
+            background: linear-gradient(90deg, #e74c3c, #c0392b);
+            width: 97%;
+        }
+        
+        .progress-kbe2 {
+            background: linear-gradient(90deg, #3498db, #2980b9);
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <!-- Print Button -->
+    <button class="print-button" onclick="window.print()">
+        🖨️ Imprimer
+    </button>
+
+    <!-- Logout Button -->
+    <button class="logout-button" onclick="logout()">
+        🚪 Déconnexion
+    </button>
+
+    <!-- User Info -->
+    <div class="user-info">
+        <div class="user-email">👤 kbe@wave.tn</div>
+        <div style="font-size: 0.8em; color: #666;">Connecté</div>
+    </div>
+
+    <div class="dashboard-container">
+        <!-- Header Section -->
+        <div class="header">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+                <img src="logo-ss-plus-hor.png" alt="SÉCURITÉ SERVICES PLUS" style="height: 80px; width: auto;">
+                <div style="text-align: right; color: #666;">
+                    <div style="font-size: 16px; font-weight: bold;">SÉCURITÉ SERVICES PLUS</div>
+                    <div style="font-size: 14px;">Votre partenaire sécurité de confiance</div>
+                </div>
+            </div>
+            <h1>🔥 Portail Client - Sécurité Incendie</h1>
+            <div class="subtitle">STE KBE ELEKTROTEC HNIK S.C.S - Suivi des Interventions</div>
+            
+            <div class="client-info">
+                <div class="client-card">
+                    <h3>👥 Informations Client</h3>
+                    <p><strong>STE KBE ELEKTROTEC HNIK S.C.S</strong></p>
+                    <p>📍 SIDI ABDELHAMID 4061 Sousse, Tunisie</p>
+                    <p>🆔 M.F: 1026947 QAM 000</p>
+                </div>
+                
+                <div class="client-card">
+                    <h3>🏢 Sites Intervention</h3>
+                    <p><strong>KBE01:</strong> Site principal</p>
+                    <p><strong>KBE02:</strong> Site secondaire</p>
+                    <p><strong>Total:</strong> 2 sites inspectés</p>
+                </div>
+                
+                <div class="client-card">
+                    <h3>📅 Période d'Intervention</h3>
+                    <p><strong>27/05/2025:</strong> Mission KBE01</p>
+                    <p><strong>27/05/2025:</strong> Mission KBE02</p>
+                    <p><strong>Statut:</strong> Complétées</p>
+                </div>
+                
+                <div class="client-card">
+                    <h3>🔧 Prestataire</h3>
+                    <p><strong>SÉCURITÉ SERVICES PLUS "SS+"</strong></p>
+                    <p>📞 74 453 027 / 28 615 020</p>
+                    <p>📧 Sfax, Tunisie</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Overview -->
+        <div class="stats-overview">
+            <div class="stat-card">
+                <div class="stat-number">96</div>
+                <div class="stat-label">Total Équipements Inspectés</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">94</div>
+                <div class="stat-label">Équipements Opérationnels</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">98.5%</div>
+                <div class="stat-label">Taux de Conformité Moyen</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">4</div>
+                <div class="stat-label">Documents Générés</div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Documents Section -->
+            <div class="documents-section">
+                <h2 class="section-title">📋 Documents d'Intervention</h2>
+                
+                <div class="document-grid">
+                    <!-- KBE01 Documents -->
+                    <div class="document-card kbe1">
+                        <div class="document-header">
+                            <div>
+                                <div class="document-icon">🏢</div>
+                                <div class="document-title">Site KBE01 - Mission 25000690</div>
+                                <div class="document-subtitle">Intervention du 27/05/2025</div>
+                            </div>
+                            <span class="status-badge status-excellent">Excellent État</span>
+                        </div>
+                        
+                        <div class="document-meta">
+                            <div class="meta-item">
+                                <div class="meta-number">71</div>
+                                <div class="meta-label">Équipements</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-number">69</div>
+                                <div class="meta-label">Opérationnels</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-number">2</div>
+                                <div class="meta-label">Hors Service</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-number">97%</div>
+                                <div class="meta-label">Conformité</div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-bar">
+                            <div class="progress-fill progress-kbe1"></div>
+                        </div>
+                        
+                        <div class="document-actions">
+                            <a href="rapport_mission_KBE01.html" class="btn btn-primary" target="_blank">
+                                📄 Rapport Complet
+                            </a>
+                            <a href="attestation_KBE01.html" class="btn btn-secondary" target="_blank">
+                                🏆 Attestation
+                            </a>
+                        </div>
+                        
+                        <div style="margin-top: 15px; font-size: 0.9em; color: #666;">
+                            <strong>Actions réalisées:</strong> Recharges CO2 et poudre, remplacement pièces, 2 extincteurs hors service identifiés
+                        </div>
+                    </div>
+
+                    <!-- KBE02 Documents -->
+                    <div class="document-card kbe2">
+                        <div class="document-header">
+                            <div>
+                                <div class="document-icon">🏭</div>
+                                <div class="document-title">Site KBE02 - Mission 25000691</div>
+                                <div class="document-subtitle">Intervention du 27/05/2025</div>
+                            </div>
+                            <span class="status-badge status-excellent">Excellent État</span>
+                        </div>
+                        
+                        <div class="document-meta">
+                            <div class="meta-item">
+                                <div class="meta-number">25</div>
+                                <div class="meta-label">Équipements</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-number">25</div>
+                                <div class="meta-label">Opérationnels</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-number">0</div>
+                                <div class="meta-label">Hors Service</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-number">100%</div>
+                                <div class="meta-label">Conformité</div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-bar">
+                            <div class="progress-fill progress-kbe2"></div>
+                        </div>
+                        
+                        <div class="document-actions">
+                            <a href="rapport_mission_KBE02.html" class="btn btn-primary" target="_blank">
+                                📄 Rapport Complet
+                            </a>
+                            <a href="attestation_KBE02.html" class="btn btn-secondary" target="_blank">
+                                🏆 Attestation
+                            </a>
+                        </div>
+                        
+                        <div style="margin-top: 15px; font-size: 0.9em; color: #666;">
+                            <strong>Actions réalisées:</strong> Maintenance préventive, vérification spéciales, tous équipements opérationnels
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <!-- Quick Actions -->
+                <div class="sidebar-card">
+                    <h3 style="color: #667eea; margin-bottom: 20px;">⚡ Actions Rapides</h3>
+                    
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <button class="btn btn-primary" onclick="printAllDocuments()">
+                            🖨️ Imprimer Tous les Documents
+                        </button>
+                        <button class="btn btn-secondary" onclick="downloadAll()">
+                            💾 Télécharger Archive
+                        </button>
+                        <button class="btn btn-secondary" onclick="contactSupport()">
+                            📞 Contacter Support
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Next Actions -->
+                <div class="sidebar-card">
+                    <h3 style="color: #667eea; margin-bottom: 20px;">📅 Prochaines Étapes</h3>
+                    
+                    <div class="next-actions">
+                        <div class="action-item">
+                            <h4>Réparation KBE01</h4>
+                            <p>Réparer/remplacer 2 extincteurs poudre 06 Kg identifiés hors service</p>
+                        </div>
+                        
+                        <div class="action-item">
+                            <h4>Prochaine Inspection</h4>
+                            <p>Programmée pour novembre 2025 (6 mois après dernière intervention)</p>
+                        </div>
+                        
+                        <div class="action-item">
+                            <h4>Suivi Mensuel</h4>
+                            <p>Vérification visuelle mensuelle recommandée pour maintenir la conformité</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="sidebar-card">
+                    <h3 style="color: #667eea; margin-bottom: 20px;">📞 Contact d'Urgence</h3>
+                    
+                    <div style="font-size: 0.9em;">
+                        <p><strong>SÉCURITÉ SERVICES PLUS</strong></p>
+                        <p>📞 74 453 027 / 28 615 020</p>
+                        <p>🕒 Service 24h/7j</p>
+                        <p>🔧 Support technique disponible</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Company Footer -->
+        <div class="company-footer">
+            <h3>SÉCURITÉ SERVICES PLUS "SS+"</h3>
+            <p>Route de Gabès km 3.5, 3042 Sfax - Tunisie</p>
+            <p>Tél: 74 453 027 / 28 615 020 | M.F: 802223 AAC 000 | RNE: A153522002</p>
+            <p style="margin-top: 15px; font-size: 0.9em; color: #666;">
+                Portail généré le 25/11/2025 | Pour STE KBE ELEKTROTEC HNIK S.C.S
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Authentication check
+        function checkAuthentication() {
+            if (sessionStorage.getItem('kbe_logged_in') !== 'true') {
+                window.location.href = 'index.html';
+                return false;
+            }
+            return true;
+        }
+
+        // Logout function
+        function logout() {
+            if (confirm('Êtes-vous sûr de vouloir vous déconnecter ?')) {
+                // Clear session storage
+                sessionStorage.removeItem('kbe_logged_in');
+                sessionStorage.removeItem('kbe_login_time');
+                
+                // Show logout confirmation
+                alert('Déconnexion réussie. Redirection vers la page de connexion...');
+                
+                // Redirect to login page
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1500);
+            }
+        }
+
+        // Dashboard functionality
+        function printAllDocuments() {
+            if (confirm('Voulez-vous ouvrir tous les documents pour impression ?')) {
+                window.open('rapport_mission_KBE01.html', '_blank');
+                window.open('rapport_mission_KBE02.html', '_blank');
+                window.open('attestation_KBE01.html', '_blank');
+                window.open('attestation_KBE02.html', '_blank');
+            }
+        }
+
+        function downloadAll() {
+            alert('Fonctionnalité de téléchargement en cours de développement. Contactez le support pour obtenir une archive des documents.');
+        }
+
+        function contactSupport() {
+            if (confirm('Appeler SÉCURITÉ SERVICES PLUS au 74 453 027 ?')) {
+                window.location.href = 'tel:74453027';
+            }
+        }
+
+        // Animation on load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check authentication first
+            if (!checkAuthentication()) {
+                return; // Stop execution if not authenticated
+            }
+
+            // Add entrance animations
+            const cards = document.querySelectorAll('.document-card, .stat-card, .client-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+
+            // Update real-time clock
+            setInterval(() => {
+                const now = new Date();
+                const timeString = now.toLocaleString('fr-FR');
+                console.log('Heure actuelle:', timeString);
+            }, 1000);
+
+            // Show welcome message for authenticated user
+            const loginTime = sessionStorage.getItem('kbe_login_time');
+            if (loginTime) {
+                const loginDate = new Date(loginTime);
+                const timeDiff = Math.floor((new Date() - loginDate) / 1000 / 60); // minutes
+                console.log(`Utilisateur connecté depuis ${timeDiff} minute(s)`);
+            }
+        });
+
+        // Print functionality for individual documents
+        function printDocument(url) {
+            window.open(url, '_blank');
+        }
+
+        // Responsive navigation
+        function toggleMobileMenu() {
+            // Mobile menu functionality can be added here
+        }
+
+        // Auto-logout on inactivity (optional - 30 minutes)
+        let inactivityTimer;
+        const INACTIVITY_TIMEOUT = 30 * 60 * 1000; // 30 minutes
+
+        function resetInactivityTimer() {
+            clearTimeout(inactivityTimer);
+            inactivityTimer = setTimeout(() => {
+                if (confirm('Session expirée pour inactivité. Voulez-vous vous reconnecter ?')) {
+                    logout();
+                } else {
+                    resetInactivityTimer(); // Reset timer if user wants to continue
+                }
+            }, INACTIVITY_TIMEOUT);
+        }
+
+        // Track user activity
+        ['mousedown', 'mousemove', 'keypress', 'scroll', 'touchstart', 'click'].forEach(event => {
+            document.addEventListener(event, resetInactivityTimer, true);
+        });
+
+        // Start inactivity timer when page loads (if authenticated)
+        if (checkAuthentication()) {
+            resetInactivityTimer();
+        }
+    </script>
+</body>
+</html>

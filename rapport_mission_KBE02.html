@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapport de Mission - KBE02</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 40px 20px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+        
+        .header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .print-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .company-info {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-left: 5px solid #3498db;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            page-break-inside: avoid;
+        }
+        
+        .section-title {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            font-size: 1.5em;
+        }
+        
+        .subsection-title {
+            background-color: #f1f2f6;
+            padding: 10px 15px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0 15px 0;
+            font-size: 1.2em;
+            color: #2f3542;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .info-card {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .info-card h4 {
+            color: #3498db;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .equipment-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .equipment-table th,
+        .equipment-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .equipment-table th {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .equipment-table tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 1em;
+            opacity: 0.9;
+        }
+        
+        .intervention-list {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .intervention-item {
+            background-color: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .highlight {
+            background-color: #e8f4fd;
+            border: 1px solid #bee5eb;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        
+        .success {
+            background-color: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        
+        .info {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 20px 0;
+        }
+        
+        .page-break {
+            page-break-before: always;
+        }
+        
+        @media print {
+            .container {
+                box-shadow: none;
+                margin: 0;
+                padding: 15mm;
+                max-width: none;
+                width: 100%;
+                background: white;
+            }
+            
+            .section {
+                page-break-inside: avoid;
+                margin-bottom: 20px;
+            }
+            
+            .print-button {
+                display: none !important;
+            }
+            
+            .header {
+                margin-bottom: 20px;
+                padding: 20px 0;
+                border-bottom: 2px solid #3498db;
+            }
+            
+            .section-title {
+                background: #3498db !important;
+                -webkit-print-color-adjust: exact;
+                color-adjust: exact;
+                margin-bottom: 15px;
+            }
+            
+            .stats-grid, .info-grid, .two-column {
+                display: block;
+            }
+            
+            .stat-card, .info-card {
+                display: inline-block;
+                width: 48%;
+                margin: 1%;
+                vertical-align: top;
+            }
+            
+            .equipment-table {
+                font-size: 12px;
+            }
+            
+            .equipment-table th,
+            .equipment-table td {
+                padding: 8px 6px;
+            }
+            
+            .intervention-item {
+                break-inside: avoid;
+                margin-bottom: 10px;
+            }
+            
+            body {
+                font-size: 12px;
+                line-height: 1.4;
+                color: #000;
+            }
+            
+            h1, h2, h3, h4, h5, h6 {
+                color: #000;
+                page-break-after: avoid;
+            }
+            
+            .page-break {
+                page-break-before: always;
+            }
+            
+            .highlight, .info, .success {
+                border: 1px solid #333;
+                background: #f5f5f5 !important;
+                -webkit-print-color-adjust: exact;
+                color-adjust: exact;
+            }
+        }
+        
+        @page {
+            size: A4;
+            margin: 15mm;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Print Button -->
+    <button class="print-button" onclick="window.print()">
+        🖨️ Imprimer
+    </button>
+
+    <div class="container">
+        <!-- En-tête -->
+        <div class="header">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+                <img src="logo-ss-plus-hor.png" alt="SÉCURITÉ SERVICES PLUS" style="height: 60px; width: auto;">
+                <div style="text-align: right;">
+                    <div style="font-size: 14px; color: #666;">SÉCURITÉ SERVICES PLUS</div>
+                    <div style="font-size: 12px; color: #888;">Votre partenaire sécurité</div>
+                </div>
+            </div>
+            <h1>RAPPORT DE MISSION</h1>
+            <div class="subtitle">Rapport de Mission N° 25000691</div>
+            <div class="subtitle">Intervention Extincteurs et RIA</div>
+            <div class="subtitle">Site KBE02 - STE KBE ELEKTROTEC HNIK S.C.S</div>
+        </div>
+
+        <!-- Informations Entreprise -->
+        <div class="company-info">
+            <h3>🔧 PRESTATAIRE DE SERVICE</h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div>
+                    <strong>SÉCURITÉ SERVICES PLUS "SS+"</strong><br>
+                    Route de Gabès km 3.5<br>
+                    3042 Sfax - Tunisie<br>
+                    Tél: 74 453 027 / 28 615 020
+                </div>
+                <div>
+                    M.F: 802223 AAC 000<br>
+                    RNE: A153522002
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 1: Résumé Exécutif -->
+        <div class="section">
+            <div class="section-title">1. RÉSUMÉ EXÉCUTIF</div>
+            
+            <div class="subsection-title">1.1 Aperçu Général de l'Intervention</div>
+            <p>Le 27/05/2025, notre équipe, dirigée par <strong>Amin DOUZI</strong>, a effectué une inspection complète des équipements de sécurité incendie chez <strong>STE KBE ELEKTROTEC HNIK S.C.S</strong>. Cette intervention s'est déroulée sur le site KBE02 situé à SIDI ABDELHAMID 4061 Sousse TUNISIE, avec comme objectif principal l'évaluation de l'état et du fonctionnement des systèmes et équipements de sécurité incendie.</p>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">25</div>
+                    <div class="stat-label">Équipements Inspectés</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">25</div>
+                    <div class="stat-label">Extincteurs</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">Équipements Hors Service</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">25</div>
+                    <div class="stat-label">Plastiques Remplacés</div>
+                </div>
+            </div>
+
+            <div class="subsection-title">1.2 Principales Constatations et Actions</div>
+            <div class="success">
+                <h4>✅ Opérations Réalisées avec Succès</h4>
+                <ul>
+                    <li>Vérification complète de 25 équipements de sécurité incendie</li>
+                    <li>Remplacement de 25 plastiques de plombage pour tous les extincteurs</li>
+                    <li>Vérification spéciale de la bouteille de chasse de l'extincteur poudre 50 Kg</li>
+                    <li>Tous les équipements inspectés sont en bon état de fonctionnement</li>
+                    <li>Aucun équipement hors service identifié</li>
+                </ul>
+            </div>
+
+            <div class="info">
+                <h4>📋 État Global du Site KBE02</h4>
+                <p>Tous les extincteurs sur le site KBE02 sont en excellent état et conformes aux normes de sécurité. Aucune intervention de maintenance corrective n'a été nécessaire.</p>
+            </div>
+        </div>
+
+        <!-- Section 2: Informations Client et Site -->
+        <div class="section">
+            <div class="section-title">2. INFORMATIONS CLIENT ET SITE</div>
+            
+            <div class="info-grid">
+                <div class="info-card">
+                    <h4>👥 Informations Client</h4>
+                    <strong>STE KBE ELEKTROTEC HNIK S.C.S</strong><br>
+                    Adresse: SIDI ABDELHAMID 4061 Sousse TUNISIE<br>
+                    M.F: 1026947 QAM 000
+                </div>
+                
+                <div class="info-card">
+                    <h4>📍 Localisation du Site</h4>
+                    <strong>Site KBE02</strong><br>
+                    Adresse: SIDI ABDELHAMID 4061 Sousse<br>
+                    Type: Établissement industriel<br>
+                    Zone d'intervention: Sousse, Tunisie
+                </div>
+                
+                <div class="info-card">
+                    <h4>📅 Détails d'Intervention</h4>
+                    <strong>Date:</strong> 27/05/2025<br>
+                    <strong>Durée:</strong> 1 journée<br>
+                    <strong>Mission N°:</strong> 25000691
+                </div>
+                
+                <div class="info-card">
+                    <h4>👷 Équipe Technique</h4>
+                    <strong>Chef d'équipe:</strong> Amin DOUZI<br>
+                    <strong>Techniciens:</strong><br>
+                    • Jawhar Triki<br>
+                    • Walid HARRABI
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: Portée du Travail -->
+        <div class="section">
+            <div class="section-title">3. PORTÉE DU TRAVAIL</div>
+            
+            <div class="subsection-title">3.1 Objectifs de l'Intervention</div>
+            <p>Les objectifs principaux de cette intervention de service des équipements de sécurité incendie étaient de :</p>
+            <ul style="margin: 15px 0; padding-left: 30px;">
+                <li>Effectuer une vérification complète de tous les extincteurs sur le site KBE02</li>
+                <li>Contrôler l'état et le fonctionnement des équipements de sécurité incendie</li>
+                <li>Effectuer les opérations de maintenance préventive nécessaires</li>
+                <li>Assurer la conformité aux normes de sécurité en vigueur</li>
+                <li>Vérifier spécifiquement la bouteille de chasse de l'extincteur poudre 50 Kg</li>
+            </ul>
+
+            <div class="subsection-title">3.2 Équipements Inspectés</div>
+            <table class="equipment-table">
+                <thead>
+                    <tr>
+                        <th>Type d'Équipement</th>
+                        <th>Capacité/Modèle</th>
+                        <th>Quantité</th>
+                        <th>Statut</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Extincteurs CO2</td>
+                        <td>05 Kg</td>
+                        <td>06</td>
+                        <td>✅ En service</td>
+                    </tr>
+                    <tr>
+                        <td>Extincteurs Poudre</td>
+                        <td>06 Kg</td>
+                        <td>12</td>
+                        <td>✅ En service</td>
+                    </tr>
+                    <tr>
+                        <td>Extincteurs Poudre</td>
+                        <td>09 Kg</td>
+                        <td>01</td>
+                        <td>✅ En service</td>
+                    </tr>
+                    <tr>
+                        <td>Extincteurs Poudre</td>
+                        <td>50 Kg</td>
+                        <td>01</td>
+                        <td>✅ En service</td>
+                    </tr>
+                    <tr>
+                        <td>Extincteurs Mousse</td>
+                        <td>06 L</td>
+                        <td>04</td>
+                        <td>✅ En service</td>
+                    </tr>
+                    <tr>
+                        <td>Extincteurs Mousse</td>
+                        <td>09 L</td>
+                        <td>01</td>
+                        <td>✅ En service</td>
+                    </tr>
+                    <tr style="background-color: #f8f9fa; font-weight: bold;">
+                        <td colspan="2"><strong>TOTAL GÉNÉRAL</strong></td>
+                        <td><strong>25</strong></td>
+                        <td><strong>Tous opérationnels</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="highlight">
+                <h4>📝 Note Importante</h4>
+                <p>L'extincteur poudre 50 Kg mentionné dans l'inventaire (25ème équipement) fait l'objet d'une vérification spéciale de sa bouteille de chasse, conformément aux spécifications de maintenance préventive pour ce type d'équipement.</p>
+            </div>
+        </div>
+
+        <!-- Section 4: Constatations et Actions -->
+        <div class="section">
+            <div class="section-title">4. CONSTATATIONS ET ACTIONS</div>
+            
+            <div class="subsection-title">4.1 État des Équipements</div>
+            
+            <div class="two-column">
+                <div>
+                    <h4>Extincteurs CO2</h4>
+                    <div class="intervention-list">
+                        <div class="intervention-item">
+                            <strong>Quantité vérifiée:</strong><br>
+                            • 06 extincteurs CO2 05 Kg<br>
+                            • Statut: Tous opérationnels
+                        </div>
+                        <div class="intervention-item">
+                            <strong>Actions effectuées:</strong><br>
+                            • Vérification de la pression<br>
+                            • Contrôle de l'état des flexibles<br>
+                            • Test de fonctionnement<br>
+                            • Remplacement des plastiques de plombage
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4>Extincteurs Poudre</h4>
+                    <div class="intervention-list">
+                        <div class="intervention-item">
+                            <strong>Quantité vérifiée:</strong><br>
+                            • 12 extincteurs poudre 06 Kg<br>
+                            • 01 extincteur poudre 09 Kg<br>
+                            • 01 extincteur poudre 50 Kg<br>
+                            • Statut: Tous opérationnels
+                        </div>
+                        <div class="intervention-item">
+                            <strong>Actions effectuées:</strong><br>
+                            • Vérification de la pression<br>
+                            • Contrôle de la poudre ABC<br>
+                            • Test de fonctionnement<br>
+                            • Remplacement des plastiques de plombage
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subsection-title">4.2 Équipements Hors Service</div>
+            <div class="success">
+                <h4>✅ Aucun Équipement Hors Service</h4>
+                <p>Aucun extincteur ou équipement de sécurité incendie sur le site KBE02 n'a été identifié comme hors service. Tous les équipements sont opérationnels et conformes aux normes de sécurité en vigueur.</p>
+            </div>
+
+            <div class="subsection-title">4.3 Opérations de Maintenance Effectuées</div>
+            <div class="intervention-list">
+                <div class="intervention-item">
+                    <h4>🔧 Plastiques de Plombage</h4>
+                    <p><strong>Quantité utilisée:</strong> 25 pièces</p>
+                    <p>Remplacement systématique des plastiques de plombage sur tous les extincteurs du site pour assurer l'intégrité des scellés de sécurité.</p>
+                </div>
+                
+                <div class="intervention-item">
+                    <h4>🔍 Vérification Spéciale</h4>
+                    <p><strong>Vérification approfondie de la bouteille de chasse</strong> de l'extincteur poudre 50 Kg :</p>
+                    <ul style="padding-left: 20px; margin-top: 10px;">
+                        <li>Contrôle de l'état général de la bouteille</li>
+                        <li>Vérification de l'étanchéité</li>
+                        <li>Test de fonctionnement du mécanisme</li>
+                        <li>Remplacement du plastique de plombage spécifique</li>
+                    </ul>
+                </div>
+                
+                <div class="intervention-item">
+                    <h4>✅ Vérifications Systématiques</h4>
+                    <p>Pour tous les extincteurs, les vérifications suivantes ont été effectuées :</p>
+                    <ul style="padding-left: 20px; margin-top: 10px;">
+                        <li>Contrôle de la pression et de la validité</li>
+                        <li>Vérification de l'état des flexibles et tuyaux</li>
+                        <li>Test de fonctionnement des soupapes</li>
+                        <li>Contrôle de la señalisation et de l'accessibilité</li>
+                        <li>Vérification des dates de dernière maintenance</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="subsection-title">4.4 Conformité et Standards</div>
+            <div class="two-column">
+                <div>
+                    <h4>Normes Respectées</h4>
+                    <ul style="padding-left: 20px;">
+                        <li>Normes tunisiennes de sécurité incendie</li>
+                        <li>Standards internationaux d'extincteurs</li>
+                        <li>Procédures SS+ de maintenance préventive</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4>Documentation Mise à Jour</h4>
+                    <ul style="padding-left: 20px;">
+                        <li>Registre d'équipements KBE02</li>
+                        <li>Planning de maintenance préventive</li>
+                        <li>Fiches de contrôle individuelles</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 5: Recommandations -->
+        <div class="section">
+            <div class="section-title">5. RECOMMANDATIONS</div>
+            
+            <div class="subsection-title">5.1 État Global Satisfaisant</div>
+            <div class="success">
+                <h4>✅ Excellente Conformité</h4>
+                <p>Le site KBE02 présente un excellent niveau de conformité en matière de sécurité incendie. Tous les équipements sont opérationnels et bien entretenus.</p>
+            </div>
+
+            <div class="subsection-title">5.2 Actions de Maintenance Préventive Recommandées</div>
+            <ul style="padding-left: 30px; margin: 15px 0;">
+                <li><strong>Prochaine inspection:</strong> Programmée dans 6 mois (novembre 2025)</li>
+                <li><strong>Maintenance régulière:</strong> Continuer le programme de vérification mensuelle</li>
+                <li><strong>Formation du personnel:</strong> Organiser une formation de recyclage sur l'utilisation des extincteurs</li>
+                <li><strong>Mise à jour des procédures:</strong> Réviser les procédures d'urgence si nécessaire</li>
+            </ul>
+
+            <div class="subsection-title">5.3 Améliorations Stratégiques (6-12 mois)</div>
+            <ul style="padding-left: 30px; margin: 15px 0;">
+                <li>Évaluer la nécessité d'équipements supplémentaires selon l'évolution des installations</li>
+                <li>Mettre en place un système informatisé de gestion des équipements de sécurité</li>
+                <li>Planifier des exercices d'évacuation réguliers</li>
+                <li>Étudier la possibilité d'installer des systèmes d'alarme incendie complémentaires</li>
+            </ul>
+        </div>
+
+        <!-- Section 6: Plan de Suivi -->
+        <div class="section">
+            <div class="section-title">6. PLAN DE SUIVI</div>
+            
+            <div class="subsection-title">6.1 Prochaine Date d'Inspection Recommandée</div>
+            <div class="info">
+                <h4>📅 Programmation</h4>
+                <p>Nous recommandons de programmer la prochaine inspection complète de sécurité incendie dans <strong>6 mois</strong> à compter de cette intervention, soit autour du <strong>27/11/2025</strong>.</p>
+            </div>
+
+            <div class="subsection-title">6.2 Suggestions de Maintenance Continue</div>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h4>Tâches Mensuelles</h4>
+                    <ul style="padding-left: 20px; font-size: 0.9em;">
+                        <li>Vérification visuelle de tous les extincteurs</li>
+                        <li>Contrôle de la pression des manomètres</li>
+                        <li>Inspection de l'accessibilité des équipements</li>
+                    </ul>
+                </div>
+                
+                <div class="info-card">
+                    <h4>Tâches Trimestrielles</h4>
+                    <ul style="padding-left: 20px; font-size: 0.9em;">
+                        <li>Test fonctionnel des extincteurs</li>
+                        <li>Vérification de la señalisation</li>
+                        <li>Contrôle des procédures d'urgence</li>
+                    </ul>
+                </div>
+                
+                <div class="info-card">
+                    <h4>Tâches Semestrielles</h4>
+                    <ul style="padding-left: 20px; font-size: 0.9em;">
+                        <li>Inspection complète par SS+</li>
+                        <li>Pesée des extincteurs CO2</li>
+                        <li>Vérification des bouteilles de chasse</li>
+                    </ul>
+                </div>
+                
+                <div class="info-card">
+                    <h4>Tâches Annuelles</h4>
+                    <ul style="padding-left: 20px; font-size: 0.9em;">
+                        <li>Maintenance complète selon les normes</li>
+                        <li>Formation du personnel</li>
+                        <li>Actualisation de la documentation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 7: Accusé de Réception Client -->
+        <div class="section">
+            <div class="section-title">7. ACCUSÉ DE RÉCEPTION CLIENT</div>
+            
+            <div class="subsection-title">7.1 Satisfaction du Client</div>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h4>Qualité Globale du Service</h4>
+                    <p>Évaluation réalisée par le client en fin d'intervention</p>
+                </div>
+                
+                <div class="info-card">
+                    <h4>Ponctualité de l'Équipe</h4>
+                    <p>Respect des horaires et délais convenus</p>
+                </div>
+                
+                <div class="info-card">
+                    <h4>Professionnalisme de l'Équipe</h4>
+                    <p>Compétence et courtoisie du personnel technique</p>
+                </div>
+                
+                <div class="info-card">
+                    <h4>Recommandation de nos Services</h4>
+                    <p>Likelihood de recommander SS+ à d'autres clients</p>
+                </div>
+            </div>
+
+            <div class="subsection-title">7.2 Commentaires et Retours Additionnels</div>
+            <div class="highlight">
+                <h4>📝 Espace pour les Commentaires du Client</h4>
+                <p style="margin-top: 15px; padding: 20px; background-color: white; border: 1px dashed #3498db; min-height: 100px; border-radius: 5px;">
+                    R.A.S
+                </p>
+            </div>
+
+            <div class="subsection-title">7.3 Signatures</div>
+            <div class="two-column" style="margin-top: 30px;">
+                <div style="text-align: center; padding: 20px;">
+                    <div style="border-top: 1px solid #333; padding-top: 10px; margin-top: 50px;">
+                        <strong>Pour le Client</strong><br>
+                        STE KBE ELEKTROTEC HNIK S.C.S<br>
+                        Nom et signature
+                    </div>
+                </div>
+                
+                <div style="text-align: center; padding: 20px;">
+                    <div style="border-top: 1px solid #333; padding-top: 10px; margin-top: 50px;">
+                        <strong>Pour le Prestataire</strong><br>
+                        SÉCURITÉ SERVICES PLUS "SS+"<br>
+                        Amin DOUZI - Chef d'équipe<br>
+                        Signature et cachet
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div style="background-color: #f8f9fa; padding: 20px; text-align: center; margin-top: 40px; border-radius: 5px;">
+            <p><strong>SÉCURITÉ SERVICES PLUS "SS+"</strong></p>
+            <p>Route de Gabès km 3.5, 3042 Sfax - Tunisie</p>
+            <p>Tél: 74 453 027 / 28 615 020 | M.F: 802223 AAC 000 | RNE: A153522002</p>
+            <p style="margin-top: 15px; font-size: 0.9em; color: #666;">
+                Rapport généré le 25/11/2025 | Mission N° 25000691 | Site KBE02
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Fonction d'impression optimisée
+        function printReport() {
+            window.print();
+        }
+
+        // Fonction pour ajouter des commentaires clients
+        function addClientComment() {
+            const comment = prompt("Ajouter un commentaire client:");
+            if (comment) {
+                const commentArea = document.querySelector('.highlight p:last-child');
+                commentArea.innerHTML = comment;
+            }
+        }
+
+        // Auto-génération de la date de prochaine inspection
+        function calculateNextInspection() {
+            const currentDate = new Date('2025-05-27');
+            const nextDate = new Date(currentDate);
+            nextDate.setMonth(nextDate.getMonth() + 6);
+            
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            const formattedDate = nextDate.toLocaleDateString('fr-FR', options);
+            
+            console.log('Prochaine inspection recommandée:', formattedDate);
+        }
+
+        // Calcul automatique au chargement de la page
+        document.addEventListener('DOMContentLoaded', function() {
+            calculateNextInspection();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - WAVE PLUS v0.4</title>
+    
+    <!-- Vue.js CDN -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+        
+        .login-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+        
+        .logo-section {
+            margin-bottom: 25px;
+        }
+        
+        .logo-section img {
+            height: 50px;
+            width: auto;
+            margin-bottom: 15px;
+        }
+        
+        .company-name {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+        
+        .company-tagline {
+            font-size: 0.85em;
+            color: #666;
+            margin-bottom: 25px;
+        }
+        
+        .portal-title {
+            font-size: 2.2em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .portal-version {
+            font-size: 1em;
+            color: #999;
+            margin-bottom: 10px;
+            font-weight: normal;
+        }
+        
+        .portal-subtitle {
+            font-size: 1em;
+            color: #666;
+            margin-bottom: 40px;
+        }
+        
+        .login-form {
+            text-align: left;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+            font-size: 0.95em;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .password-container {
+            position: relative;
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #666;
+            font-size: 1.2em;
+            user-select: none;
+        }
+        
+        .login-button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+        
+        .login-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .login-button:active {
+            transform: translateY(0);
+        }
+        
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 0.9em;
+            border: 1px solid #f5c6cb;
+            display: none;
+        }
+        
+        .footer-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e9ecef;
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        .footer-section h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .contact-info {
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 768px) {
+            .login-container {
+                margin: 20px;
+                padding: 30px;
+            }
+            
+            .portal-title {
+                font-size: 1.8em;
+            }
+            
+            .logo-section img {
+                height: 40px;
+            }
+            
+            .company-name {
+                font-size: 1.1em;
+            }
+        }
+        
+        /* Loading animation */
+        .loading {
+            display: none;
+        }
+        
+        .loading.show {
+            display: inline-block;
+        }
+        
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Success animation */
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 0.9em;
+            border: 1px solid #c3e6cb;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Vue Dialog Styles */
+        .dialog-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .dialog-content {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: slideInDialog 0.3s ease;
+        }
+
+        .dialog-header {
+            position: relative;
+            padding: 30px 30px 20px;
+            text-align: center;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .dialog-logo {
+            height: 40px;
+            width: auto;
+            margin-bottom: 15px;
+        }
+
+        .dialog-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 10px 0;
+        }
+
+        .close-button {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5em;
+            color: #999;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .close-button:hover {
+            background: #f8f9fa;
+            color: #666;
+        }
+
+        .dialog-body {
+            padding: 30px;
+        }
+
+        .dialog-success-message {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            border-radius: 15px;
+            border: 1px solid #c3e6cb;
+        }
+
+        .success-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .success-text {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #155724;
+            margin-bottom: 5px;
+        }
+
+        .user-info {
+            color: #155724;
+            font-size: 0.9em;
+        }
+
+        .announcements-section {
+            margin-top: 20px;
+        }
+
+        .announcements-title {
+            font-size: 1.2em;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .announcement-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .announcement-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .announcement-card.maintenance {
+            border-left-color: #ffc107;
+        }
+
+        .announcement-card.upcoming {
+            border-left-color: #28a745;
+        }
+
+        .announcement-icon {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .announcement-content h4 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .announcement-content p {
+            color: #666;
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .status {
+            font-weight: bold;
+            color: #856404;
+        }
+
+        .note {
+            font-style: italic;
+            font-size: 0.9em;
+        }
+
+        .features-preview {
+            margin: 15px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .feature-tag {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        .release-info {
+            font-weight: bold;
+            color: #28a745;
+            font-size: 1em;
+        }
+
+        .dialog-footer {
+            padding: 20px 30px 30px;
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1em;
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #333;
+            border: 2px solid #dee2e6;
+        }
+
+        .btn-secondary:hover {
+            background: #e9ecef;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            position: relative;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .arrow {
+            margin-left: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-primary:hover .arrow {
+            transform: translateX(3px);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideInDialog {
+            from {
+                opacity: 0;
+                transform: translateY(-30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <!-- Logo and Company Section -->
+        <div class="logo-section">
+            <img src="logo-ss-plus-hor.png" alt="SÉCURITÉ SERVICES PLUS">
+            <div class="company-name">SÉCURITÉ SERVICES PLUS</div>
+            <div class="company-tagline">Votre partenaire sécurité de confiance</div>
+        </div>
+        
+        <!-- Portal Title -->
+        <h1 class="portal-title">WAVE PLUS</h1>
+        <div class="portal-version">version 0.4</div>
+        <div class="portal-subtitle">Accès sécurisé au système de gestion</div>
+        
+        <!-- Login Form -->
+        <form class="login-form" id="loginForm">
+            <div class="error-message" id="errorMessage">
+                Identifiants incorrects. Veuillez vérifier votre email et votre mot de passe.
+            </div>
+            
+            <div class="success-message" id="successMessage">
+                Connexion réussie! Redirection en cours...
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="email">📧 Adresse e-mail</label>
+                <input type="email" id="email" name="email" class="form-input" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="password">🔒 Mot de passe</label>
+                <div class="password-container">
+                    <input type="password" id="password" name="password" class="form-input" required>
+                    <span class="password-toggle" onclick="togglePassword()">👁️</span>
+                </div>
+            </div>
+            
+            <button type="submit" class="login-button" id="loginButton">
+                <span class="spinner loading" id="loadingSpinner"></span>
+                <span id="buttonText">🔑 Se connecter</span>
+            </button>
+        </form>
+        
+        <!-- Footer -->
+        <div class="footer-section">
+            <h4>🆘 Support Technique</h4>
+            <div class="contact-info">
+                <strong>SÉCURITÉ SERVICES PLUS "SS+"</strong><br>
+                📞 74 453 027 / 28 615 020<br>
+                🕒 Service disponible 24h/7j
+            </div>
+        </div>
+    </div>
+
+    <!-- Vue Dialog Component -->
+    <div id="app">
+        <login-success-dialog 
+            :show="showDialog" 
+            :user-email="userEmail"
+            @close="closeDialog"
+            @proceed="proceedToPortal">
+        </login-success-dialog>
+    </div>
+
+    <script>
+        // Vue Component Definition
+        const { createApp } = Vue;
+
+        const LoginSuccessDialog = {
+            props: {
+                show: Boolean,
+                userEmail: String
+            },
+            emits: ['close', 'proceed'],
+            methods: {
+                closeDialog() {
+                    this.$emit('close');
+                },
+                proceedToPortal() {
+                    this.$emit('proceed');
+                }
+            },
+            template: `
+                <div v-if="show" class="dialog-overlay" @click="closeDialog">
+                    <div class="dialog-content" @click.stop>
+                        <div class="dialog-header">
+                            <div class="logo-section">
+                                <img src="logo-ss-plus-hor.png" alt="SÉCURITÉ SERVICES PLUS" class="dialog-logo">
+                            </div>
+                            <h2 class="dialog-title">🎉 Bienvenue dans WAVE PLUS v0.4</h2>
+                            <button class="close-button" @click="closeDialog">✕</button>
+                        </div>
+                        
+                        <div class="dialog-body">
+                            <div class="success-message">
+                                <div class="success-icon">✅</div>
+                                <p class="success-text">Connexion réussie !</p>
+                                <p class="user-info">Connecté en tant que <strong>{{ userEmail }}</strong></p>
+                            </div>
+                            
+                            <div class="announcements-section">
+                                <h3 class="announcements-title">📢 Annonces Importantes</h3>
+                                
+                                <div class="announcement-card maintenance">
+                                    <div class="announcement-icon">🔧</div>
+                                    <div class="announcement-content">
+                                        <h4>Equipment Tracker - Maintenance</h4>
+                                        <p>Le service Equipment Tracker est actuellement <strong>hors ligne</strong> et en cours de maintenance.</p>
+                                        <p class="status">🚧 Status: En maintenance</p>
+                                        <p class="note">Les fonctionnalités de suivi d'équipement seront disponibles prochainement.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="announcement-card upcoming">
+                                    <div class="announcement-icon">🚀</div>
+                                    <div class="announcement-content">
+                                        <h4>WAVE PLUS Version 1.0 - Coming Soon!</h4>
+                                        <p>Une <strong>major update</strong> arrive en <strong>2026</strong> avec de nombreuses améliorations et nouvelles fonctionnalités.</p>
+                                        <div class="features-preview">
+                                            <span class="feature-tag">Interface améliorée</span>
+                                            <span class="feature-tag">Nouvelles fonctionnalités</span>
+                                            <span class="feature-tag">Performance optimisée</span>
+                                            <span class="feature-tag">Equipment Tracker</span>
+                                        </div>
+                                        <p class="release-info">📅 <strong>Sortie prévue:</strong> Début 2026</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="dialog-footer">
+                            <button class="btn btn-secondary" @click="closeDialog">Fermer</button>
+                            <button class="btn btn-primary" @click="proceedToPortal">
+                                Continuer vers le Portail
+                                <span class="arrow">→</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `
+        };
+
+        // Main Vue App
+        const app = createApp({
+            data() {
+                return {
+                    FIXED_EMAIL: 'kbe@wave.tn',
+                    FIXED_PASSWORD: 'kbe2025',
+                    showDialog: false,
+                    userEmail: '',
+                    isLoading: false
+                };
+            },
+            methods: {
+                togglePassword() {
+                    const passwordField = document.getElementById('password');
+                    const toggleIcon = document.querySelector('.password-toggle');
+                    
+                    if (passwordField.type === 'password') {
+                        passwordField.type = 'text';
+                        toggleIcon.textContent = '🙈';
+                    } else {
+                        passwordField.type = 'password';
+                        toggleIcon.textContent = '👁️';
+                    }
+                },
+                
+                showError(message) {
+                    const errorMessage = document.getElementById('errorMessage');
+                    errorMessage.textContent = message;
+                    errorMessage.style.display = 'block';
+                    document.getElementById('successMessage').style.display = 'none';
+                },
+                
+                showSuccess(message) {
+                    const successMessage = document.getElementById('successMessage');
+                    successMessage.textContent = message;
+                    successMessage.style.display = 'block';
+                    document.getElementById('errorMessage').style.display = 'none';
+                },
+                
+                clearMessages() {
+                    document.getElementById('errorMessage').style.display = 'none';
+                    document.getElementById('successMessage').style.display = 'none';
+                },
+                
+                showLoading() {
+                    this.isLoading = true;
+                    const button = document.getElementById('loginButton');
+                    const spinner = document.getElementById('loadingSpinner');
+                    const buttonText = document.getElementById('buttonText');
+                    
+                    button.disabled = true;
+                    spinner.classList.add('show');
+                    buttonText.textContent = 'Connexion...';
+                },
+                
+                hideLoading() {
+                    this.isLoading = false;
+                    const button = document.getElementById('loginButton');
+                    const spinner = document.getElementById('loadingSpinner');
+                    const buttonText = document.getElementById('buttonText');
+                    
+                    button.disabled = false;
+                    spinner.classList.remove('show');
+                    buttonText.textContent = '🔑 Se connecter';
+                },
+                
+                handleLogin(e) {
+                    e.preventDefault();
+                    
+                    const email = document.getElementById('email').value.trim().toLowerCase();
+                    const password = document.getElementById('password').value;
+                    
+                    this.clearMessages();
+                    this.showLoading();
+                    
+                    setTimeout(() => {
+                        if (email === this.FIXED_EMAIL && password === this.FIXED_PASSWORD) {
+                            this.userEmail = email;
+                            this.showSuccess('Connexion réussie!');
+                            
+                            // Store login status
+                            sessionStorage.setItem('kbe_logged_in', 'true');
+                            sessionStorage.setItem('kbe_login_time', new Date().toISOString());
+                            
+                            // Show Vue dialog after a short delay
+                            setTimeout(() => {
+                                this.showDialog = true;
+                            }, 800);
+                            
+                        } else {
+                            this.hideLoading();
+                            this.showError('Identifiants incorrects. Veuillez vérifier votre email et votre mot de passe.');
+                            
+                            document.getElementById('password').value = '';
+                            document.getElementById('password').focus();
+                        }
+                    }, 1000);
+                },
+                
+                closeDialog() {
+                    this.showDialog = false;
+                    this.hideLoading();
+                    this.clearMessages();
+                },
+                
+                proceedToPortal() {
+                    this.closeDialog();
+                    setTimeout(() => {
+                        window.location.href = 'client_portal_KBE.html';
+                    }, 300);
+                },
+                
+                handleKeydown(e) {
+                    const emailInput = document.getElementById('email');
+                    const passwordInput = document.getElementById('password');
+                    
+                    if (e.key === 'Enter' && (e.target === emailInput || e.target === passwordInput)) {
+                        this.handleLogin({ preventDefault: () => {} });
+                    }
+                    
+                    if (e.key === 'Escape') {
+                        emailInput.value = '';
+                        passwordInput.value = '';
+                        this.clearMessages();
+                        emailInput.focus();
+                    }
+                }
+            },
+            mounted() {
+                // Check if already logged in
+                if (sessionStorage.getItem('kbe_logged_in') === 'true') {
+                    window.location.href = 'client_portal_KBE.html';
+                }
+                
+                // Add keyboard listeners
+                document.addEventListener('keydown', this.handleKeydown);
+                
+                // Add focus listeners
+                document.getElementById('email').addEventListener('focus', this.clearMessages);
+                document.getElementById('password').addEventListener('focus', this.clearMessages);
+                
+                // Login form handler
+                document.getElementById('loginForm').addEventListener('submit', this.handleLogin);
+                
+                // Animation on page load
+                const container = document.querySelector('.login-container');
+                container.style.opacity = '0';
+                container.style.transform = 'translateY(30px)';
+                
+                setTimeout(() => {
+                    container.style.transition = 'all 0.6s ease';
+                    container.style.opacity = '1';
+                    container.style.transform = 'translateY(0)';
+                }, 100);
+                
+                // Focus on email field
+                setTimeout(() => {
+                    document.getElementById('email').focus();
+                }, 800);
+            },
+            beforeUnmount() {
+                document.removeEventListener('keydown', this.handleKeydown);
+            }
+        });
+        
+        // Register the dialog component
+        app.component('login-success-dialog', LoginSuccessDialog);
+        
+        // Mount the app
+        app.mount('#app');
+    </script>
+</body>
+</html>

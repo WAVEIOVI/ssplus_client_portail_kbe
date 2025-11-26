@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attestation de Conformité - KBE01</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Times New Roman', serif;
+            line-height: 1.6;
+            color: #000;
+            background-color: #fff;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px;
+            background-color: white;
+            border: 2px solid #333;
+            min-height: 100vh;
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #e74c3c;
+            padding-bottom: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            color: #e74c3c;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .header .mission-info {
+            font-size: 16px;
+            margin: 10px 0;
+        }
+        
+        .company-info {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-left: 5px solid #e74c3c;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            background-color: #e74c3c;
+            color: white;
+            padding: 10px 15px;
+            margin-bottom: 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .subsection-title {
+            background-color: #f1f2f6;
+            padding: 8px 12px;
+            border-left: 3px solid #e74c3c;
+            margin: 15px 0 10px 0;
+            font-size: 16px;
+            font-weight: bold;
+            color: #2f3542;
+        }
+        
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+        
+        .info-table th,
+        .info-table td {
+            padding: 10px;
+            text-align: left;
+            border: 1px solid #333;
+        }
+        
+        .info-table th {
+            background-color: #e74c3c;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .info-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .highlight-box {
+            background-color: #fff3cd;
+            border: 2px solid #ffeaa7;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .signature-section {
+            margin-top: 50px;
+            text-align: center;
+        }
+        
+        .signature-line {
+            border-top: 1px solid #000;
+            width: 250px;
+            margin: 30px auto 10px auto;
+            padding-top: 5px;
+        }
+        
+        .certification {
+            background-color: #d4edda;
+            border: 2px solid #28a745;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: justify;
+        }
+        
+        .equipment-summary {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .summary-card {
+            border: 2px solid #333;
+            padding: 15px;
+            background-color: #f8f9fa;
+        }
+        
+        .summary-card h4 {
+            color: #e74c3c;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .findings-list {
+            margin: 15px 0;
+        }
+        
+        .findings-list li {
+            margin: 8px 0;
+            padding-left: 10px;
+        }
+        
+        .compliance-stats {
+            background-color: #f8f9fa;
+            border: 2px solid #e74c3c;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+        }
+        
+        .compliance-stats .number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e74c3c;
+        }
+        
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .print-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        @media print {
+            .container {
+                border: none;
+                padding: 15mm;
+                max-width: none;
+                width: 100%;
+                background: white;
+            }
+            
+            .print-button {
+                display: none !important;
+            }
+            
+            body {
+                background-color: white;
+            }
+            
+            .section {
+                page-break-inside: avoid;
+                margin-bottom: 20px;
+            }
+            
+            .header {
+                text-align: center;
+                border-bottom: 3px solid #e74c3c;
+                padding-bottom: 20px;
+                margin-bottom: 20px;
+            }
+            
+            .section-title {
+                background-color: #e74c3c !important;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+                color-adjust: exact;
+                margin-bottom: 15px;
+            }
+            
+            .equipment-summary {
+                display: block;
+            }
+            
+            .summary-card {
+                display: inline-block;
+                width: 48%;
+                margin: 1%;
+                vertical-align: top;
+            }
+            
+            .info-table {
+                font-size: 12px;
+            }
+            
+            .info-table th,
+            .info-table td {
+                padding: 8px 6px;
+            }
+            
+            .certification {
+                border: 2px solid #28a745 !important;
+                background: #f5f5f5 !important;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+                color-adjust: exact;
+                margin: 20px 0;
+            }
+            
+            body {
+                font-size: 12px;
+                line-height: 1.4;
+                color: #000;
+            }
+            
+            h1, h2, h3, h4, h5, h6 {
+                color: #000;
+                page-break-after: avoid;
+            }
+            
+            .signature-section {
+                page-break-inside: avoid;
+            }
+        }
+        
+        @page {
+            size: A4;
+            margin: 15mm;
+        }
+    </style>
+</head>
+<body>
+    <!-- Print Button -->
+    <button class="print-button" onclick="window.print()">
+        🖨️ Imprimer
+    </button>
+
+    <div class="container">
+        <!-- En-tête -->
+        <div class="header">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+                <img src="logo-ss-plus-hor.png" alt="SÉCURITÉ SERVICES PLUS" style="height: 60px; width: auto;">
+                <div style="text-align: right;">
+                    <div style="font-size: 14px; color: #666;">SÉCURITÉ SERVICES PLUS</div>
+                    <div style="font-size: 12px; color: #888;">Attestation de Conformité</div>
+                </div>
+            </div>
+            <h1>Attestation de Conformité</h1>
+            <div class="mission-info">
+                <strong>ÉQUIPEMENTS DE SÉCURITÉ INCENDIE</strong>
+            </div>
+            <div class="mission-info">
+                <strong>Mission N° 25000690</strong> - Site KBE01
+            </div>
+            <div class="mission-info">
+                Date d'intervention : 20/05/2025
+            </div>
+        </div>
+
+        <!-- Informations Prestataire -->
+        <div class="company-info">
+            <strong>SÉCURITÉ SERVICES PLUS "SS+"</strong><br>
+            Route de Gabès km 3.5, 3042 Sfax - Tunisie<br>
+            Tél: 74 453 027 / 28 615 020<br>
+            M.F: 802223 AAC 000 | RNE: A153522002
+        </div>
+
+        <!-- Section 1: Informations Générales -->
+        <div class="section">
+            <div class="section-title">1. INFORMATIONS GÉNÉRALES</div>
+            
+            <div class="subsection-title">1.1 Client et Site</div>
+            <table class="info-table">
+                <tr>
+                    <th>Client</th>
+                    <td>STE KBE ELEKTROTEC HNIK S.C.S</td>
+                </tr>
+                <tr>
+                    <th>Adresse</th>
+                    <td>SIDI ABDELHAMID 4061 Sousse, Tunisie</td>
+                </tr>
+                <tr>
+                    <th>Site</th>
+                    <td>KBE01</td>
+                </tr>
+                <tr>
+                    <th>Matricule Fiscal</th>
+                    <td>1026947 QAM 000</td>
+                </tr>
+                <tr>
+                    <th>Date d'intervention</th>
+                    <td>27/05/2025</td>
+                </tr>
+            </table>
+
+            <div class="subsection-title">1.2 Équipe d'Intervention</div>
+            <table class="info-table">
+                <tr>
+                    <th>Chef d'équipe</th>
+                    <td>Amin DOUZI</td>
+                </tr>
+                <tr>
+                    <th>Techniciens</th>
+                    <td>Jawhar Triki, Walid HARRABI</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Section 2: Portée de l'Inspection -->
+        <div class="section">
+            <div class="section-title">2. PORTÉE DE L'INSPECTION</div>
+            
+            <p style="margin-bottom: 20px;">
+                La présente attestation certifie que SÉCURITÉ SERVICES PLUS "SS+" a effectué une inspection complète 
+                et un contrôle de conformité des équipements de sécurité incendie presso le client susmentionné.
+            </p>
+
+            <div class="subsection-title">2.1 Extincteurs Inspectés</div>
+            <table class="info-table">
+                <thead>
+                    <tr>
+                        <th>Type d'Extincteur</th>
+                        <th>Capacité</th>
+                        <th>Quantité</th>
+                        <th>Statut</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Extincteurs CO2</td>
+                        <td>02 Kg</td>
+                        <td>06</td>
+                        <td>✅ Opérationnel</td>
+                    </tr>
+                    <tr>
+                        <td>Extincteurs CO2</td>
+                        <td>05 Kg</td>
+                        <td>31</td>
+                        <td>✅ Opérationnel</td>
+                    </tr>
+                    <tr>
+                        <td>Extincteurs CO2</td>
+                        <td>10 Kg</td>
+                        <td>01</td>
+                        <td>✅ Opérationnel</td>
+                    </tr>
+                    <tr>
+                        <td>Extincteurs Poudre</td>
+                        <td>01 Kg</td>
+                        <td>02</td>
+                        <td>✅ Opérationnel</td>
+                    </tr>
+                    <tr>
+                        <td>Extincteurs Poudre</td>
+                        <td>02 Kg</td>
+                        <td>03</td>
+                        <td>✅ Opérationnel</td>
+                    </tr>
+                    <tr>
+                        <td>Extincteurs Poudre</td>
+                        <td>06 Kg</td>
+                        <td>09</td>
+                        <td>✅ Opérationnel</td>
+                    </tr>
+                    <tr>
+                        <td>Extincteurs Poudre</td>
+                        <td>06 Kg</td>
+                        <td>02</td>
+                        <td>❌ Hors service</td>
+                    </tr>
+                    <tr>
+                        <td>Extincteurs Poudre</td>
+                        <td>09 Kg</td>
+                        <td>16</td>
+                        <td>✅ Opérationnel</td>
+                    </tr>
+                    <tr>
+                        <td>Extincteurs Poudre</td>
+                        <td>50 Kg</td>
+                        <td>01</td>
+                        <td>✅ Opérationnel</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="subsection-title">2.2 Équipements RIA</div>
+            <table class="info-table">
+                <thead>
+                    <tr>
+                        <th>Type d'Équipement</th>
+                        <th>Quantité</th>
+                        <th>Statut</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>RIA (Robinets Incendie Armés)</td>
+                        <td>15</td>
+                        <td>✅ Opérationnel</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Section 3: Constatations -->
+        <div class="section">
+            <div class="section-title">3. CONSTATATIONS ET ACTIONS</div>
+            
+            <div class="equipment-summary">
+                <div class="summary-card">
+                    <h4>Équipements Inspectés</h4>
+                    <div class="compliance-stats">
+                        <div class="number">71</div>
+                        <div>Total équipements</div>
+                    </div>
+                    <ul style="text-align: left; margin-top: 10px;">
+                        <li>69 Extincteurs</li>
+                        <li>15 RIA</li>
+                    </ul>
+                </div>
+                
+                <div class="summary-card">
+                    <h4>État Opérationnel</h4>
+                    <div class="compliance-stats">
+                        <div class="number">69</div>
+                        <div>En service</div>
+                    </div>
+                    <ul style="text-align: left; margin-top: 10px;">
+                        <li>2 Hors service</li>
+                        <li>0 Usage limité</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="subsection-title">3.1 Interventions Effectuées</div>
+            <div class="findings-list">
+                <ul>
+                    <li><strong>Remplacement de plastiques de plombage :</strong> 70 pièces (69 pour extincteurs + 1 pour bouteille de chasse)</li>
+                    <li><strong>Recharge d'extincteurs CO2 :</strong> 7 extincteurs (1 × 02 Kg + 6 × 05 Kg)</li>
+                    <li><strong>Recharge de poudre ABC 40% :</strong> 6 extincteurs poudre 06 Kg</li>
+                    <li><strong>Remplissage d'azote :</strong> 4 extincteurs (3 × 06 Kg pression permanente + 1 × 01 Kg)</li>
+                    <li><strong>Pièces remplacées :</strong> Joint 35, tête CO2 05kg, tête d'extincteur 06 Kg poudre</li>
+                    <li><strong>Équipements hors service :</strong> 2 extincteurs poudre 06 Kg avec tag rouge</li>
+                </ul>
+            </div>
+
+            <div class="highlight-box">
+                <h4>⚠️ Actions Requises</h4>
+                <p>2 extincteurs poudre 06 Kg ont été identifiés comme hors service et nécessitent une réparation ou un remplacement avant remise en service.</p>
+            </div>
+
+            <div class="subsection-title">3.2 Taux de Conformité</div>
+            <div class="compliance-stats">
+                <div class="number">97%</div>
+                <div>de conformité avec les normes de sécurité en vigueur</div>
+            </div>
+        </div>
+
+        <!-- Section 4: Certification -->
+        <div class="section">
+            <div class="section-title">4. CERTIFICATION</div>
+            
+            <div class="certification">
+                <p><strong>Je soussigné, certifie par la présente que :</strong></p>
+                <ul style="margin: 15px 0; padding-left: 20px;">
+                    <li>Les équipements de sécurité incendie mentionnés ci-dessus ont été inspectés et testés conformément aux normes de sécurité tunisiennes et internationales en vigueur</li>
+                    <li>Toutes les interventions de maintenance préventive ont été effectuées selon les recommandations du fabricant</li>
+                    <li>Les deficiencies identifiées ont été documentées et communiquées au client</li>
+                    <li>Un rapport détaillé de mission a été établi (Rapport N° 25000690)</li>
+                </ul>
+                
+                <p style="margin-top: 20px;">
+                    Cette attestation atteste de la conformité des installations de sécurité incendie du site KBE01 
+                    de STE KBE ELEKTROTEC HNIK S.C.S au jour de l'intervention du 27/05/2025.
+                </p>
+            </div>
+        </div>
+
+        <!-- Signatures -->
+        <div class="signature-section">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 60px;">
+                <div>
+                    <div class="signature-line">
+                        <strong>AMIN DOUZI</strong><br>
+                        Chef d'équipe technique<br>
+                        SÉCURITÉ SERVICES PLUS "SS+"
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="signature-line">
+                        <strong>MOHAMED CHRAITI</strong><br>
+                        Responsable Opérationnel<br>
+                        SÉCURITÉ SERVICES PLUS "SS+"
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 40px; text-align: left;">
+                <p><strong>Date de génération :</strong> 25/11/2025</p>
+                <p><strong>Référence :</strong> Attestation KBE01 - Mission 25000690</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Fonction d'impression
+        function printAttestation() {
+            window.print();
+        }
+
+        // Auto-génération du numéro d'attestation
+        document.addEventListener('DOMContentLoaded', function() {
+            const attestationNumber = 'ATT-KBE01-' + Date.now().toString().slice(-6);
+            console.log('Numéro d\'attestation généré:', attestationNumber);
+        });
+    </script>
+</body>
+</html>
